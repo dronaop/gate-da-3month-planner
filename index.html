@@ -1306,6 +1306,42 @@ function subjectStats() {
   }).filter(s => s.total > 0);
 }
 
+const STUDY_NOTES = [
+  { group: 'Machine Learning (6 Volumes + Complete Pack)', items: [
+    { title: 'Complete ML Study Notes (All 6 Volumes · 47 pages)', path: 'study-notes/ml/GATE_DA_ML_Complete_Study_Notes.pdf', desc: 'Combined ML pack: Regression, Classifiers, SVM, Evaluation/Trees, Clustering/PCA, Neural Nets' },
+    { title: '01 · Learning Foundations & Regression', path: 'study-notes/ml/01_Learning_Foundations_and_Regression.pdf', desc: 'OLS, Projection matrix H, GD, Polynomial, Ridge invertibility & LASSO traps' },
+    { title: '02 · Classification Algorithms', path: 'study-notes/ml/02_Classification_Algorithms.pdf', desc: 'Logistic, Softmax, KNN, Naive Bayes (param count), LDA (classifier + Fisher)' },
+    { title: '03 · Support Vector Machines (L22–L24B)', path: 'study-notes/ml/03_Support_Vector_Machines.pdf', desc: 'Hard/Soft margin, Dual & KKT, Slack, Hinge loss, subgradients & traps' },
+    { title: '04 · Model Evaluation & Decision Trees', path: 'study-notes/ml/04_Model_Evaluation_and_Decision_Trees.pdf', desc: 'CV/LOOCV traps, Confusion matrix, ROC/AUC by hand, Gini & Entropy' },
+    { title: '05 · Unsupervised Learning & PCA', path: 'study-notes/ml/05_Unsupervised_Learning_and_PCA.pdf', desc: 'K-means, K-medoids, Hierarchical linkage numericals, PCA & SVD' },
+    { title: '06 · Neural Networks & Backpropagation', path: 'study-notes/ml/06_Neural_Networks_and_Backpropagation.pdf', desc: 'MLP forward pass, param counting, chain rule backprop, activations & XOR' }
+  ]},
+  { group: 'Probability', items: [
+    { title: 'Complete Probability Notes (16 pages)', path: 'study-notes/probability/GATE_DA_Probability_Complete_Notes.pdf', desc: 'Axioms, Bayes/trees, independence traps, distributions, joint PDFs, expectation & M1 traps' }
+  ]}
+];
+function openStudyNotes() {
+  const modal = document.getElementById('study-notes-modal');
+  const list = document.getElementById('study-notes-list');
+  list.innerHTML = STUDY_NOTES.map(g => `
+    <div style="font-weight:700;font-size:.86rem;color:var(--accent,#087E8B);margin-top:6px;border-bottom:1px solid var(--border,#cbd5e1);padding-bottom:4px">${g.group}</div>
+    ${g.items.map(it => `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--border,#cbd5e1);border-radius:8px;background:var(--surface,rgba(255,255,255,0.03))">
+        <div style="min-width:0">
+          <div style="font-weight:600;font-size:.86rem">${it.title}</div>
+          <div style="font-size:.76rem;opacity:.8;margin-top:2px">${it.desc}</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0">
+          <a class="nav-btn" href="${it.path}" target="_blank" rel="noopener" style="text-decoration:none;font-size:.75rem;padding:4px 8px">Open</a>
+          <a class="nav-btn" href="${it.path}" download style="text-decoration:none;font-size:.75rem;padding:4px 8px">⬇ PDF</a>
+        </div>
+      </div>
+    `).join('')}
+  `).join('');
+  modal.hidden = false;
+}
+function closeStudyNotes() { document.getElementById('study-notes-modal').hidden = true; }
+
 function openAnalytics() {
   const modal = document.getElementById('analytics-modal');
   if (!modal) return;
@@ -2110,6 +2146,7 @@ function renderShell() {
       </div>
       <button class="nav-btn" onclick="openAnalytics()" title="View subject-wise progress breakdown">Analytics</button>
       <button class="nav-btn" onclick="openPyqTests()" title="View all PYQs & Tests Directory">🎯 PYQs & Tests</button>
+      <button class="nav-btn" onclick="openStudyNotes()" title="View &amp; download Hinglish study notes PDFs">📚 Study Notes</button>
       <button class="cheer-btn" id="cheer-btn" onclick="sendCheer(event)" title="Send Deepanshu a cheer!">
         🔥 Cheer <span class="cheer-badge" id="cheer-badge">${cheerCount > 0 ? cheerCount : ''}</span>
       </button>
@@ -2127,6 +2164,21 @@ function renderShell() {
 <div class="panel-back" id="panel-back" onclick="closeInsights()"></div>
 <aside class="side-panel" id="insights" aria-hidden="true" aria-label="Day insights"></aside>
 <div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- STUDY NOTES PDF MODAL -->
+<div class="modal-back" id="study-notes-modal" hidden onclick="if(event.target===this)closeStudyNotes()">
+  <div class="modal" style="max-width:640px;max-height:86vh;overflow-y:auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+      <h2>📚 Hinglish Concept Notes &amp; GATE Traps (PDFs)</h2>
+      <button class="reset-btn" onclick="closeStudyNotes()">✕</button>
+    </div>
+    <p>Intuition-first Roman Hinglish study PDFs with diagrams, worked examples, and GATE traps. Click <b>Open</b> to read in browser or <b>Download</b> to save locally.</p>
+    <div id="study-notes-list" style="display:flex;flex-direction:column;gap:8px;margin:12px 0"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn" onclick="closeStudyNotes()">Close</button>
+    </div>
+  </div>
+</div>
 
 <!-- ANALYTICS MODAL -->
 <div class="modal-back" id="analytics-modal" hidden onclick="if(event.target===this)closeAnalytics()">

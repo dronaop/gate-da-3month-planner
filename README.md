@@ -3,7 +3,8 @@
 A static, zero-backend **GATE Data Science & Artificial Intelligence (DA)** study planner hosted directly on **GitHub Pages** — built around a ~10.5 h/day syllabus schedule (`Oct 5 → Dec 17` syllabus + full mocks & revision until `Feb 6`), daily Aptitude plan, `PYQs & Tests` directory, insights heatmap, and automatic GitHub-synced progress ticks.
 
 - **Live Demo:** https://dronaop.github.io/gate-da-3month-planner/
-- **How storage works:** Only two files power everything — `index.html` (the planner UI) and `progress.json` (your saved ticks). No server, no database.
+- **Study Notes (PDFs):** Click **`📚 Study Notes`** in the top bar of the live planner (or browse [`study-notes/`](study-notes/)) to view/download the Hinglish Concept & GATE Trap PDFs for **Machine Learning** (`7` PDFs) and **Probability** (`1` PDF).
+- **How storage works:** Only `index.html` (the planner UI) and `progress.json` (your saved ticks) power the tracker. No server, no database.
 
 ---
 
