@@ -1,38 +1,84 @@
-# GATE DA 2027 planner on GitHub Pages
+# GATE DA 2027 · 3-Month Study Planner (GitHub Pages)
 
-Two files go in the repo: `index.html` (the planner) and `progress.json` (your ticks). Nothing else is needed: no server, no database.
+A static, zero-backend **GATE Data Science & Artificial Intelligence (DA)** study planner hosted directly on **GitHub Pages** — built around a ~10.5 h/day syllabus schedule (`Oct 5 → Dec 17` syllabus + full mocks & revision until `Feb 6`), daily Aptitude plan, `PYQs & Tests` directory, insights heatmap, and automatic GitHub-synced progress ticks.
 
-## One-time setup (about 10 minutes)
+- **Live Demo:** https://dronaop.github.io/gate-da-3month-planner/
+- **How storage works:** Only two files power everything — `index.html` (the planner UI) and `progress.json` (your saved ticks). No server, no database.
 
-1. **Sign in to GitHub** with the account you want this to live under.
-2. **Create a repo.** New repository → name it `gate-da-planner` → **Public** → Create repository.
-3. **Upload the files.** On the empty repo page, click "uploading an existing file", drag in `index.html` and `progress.json`, then **Commit changes**.
-4. **Turn on Pages.** Repo **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, folder `/ (root)` → Save.** After about a minute your link appears:
-   `https://YOUR-USERNAME.github.io/gate-da-planner/`
-5. **Create a token that can only touch this repo.** Profile picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**:
-   - Token name: `gate planner`
-   - Expiration: **Custom**, a date after your exam (fine-grained tokens last up to a year)
-   - Repository access: **Only select repositories → `gate-da-planner`**
-   - Permissions → Repository permissions → **Contents: Read and write** (GitHub adds "Metadata: Read-only" by itself)
-   - Generate, then copy the token (starts with `github_pat_`). GitHub shows it only once.
-6. **Sign in on the planner.** Open `https://YOUR-USERNAME.github.io/gate-da-planner/#owner`, paste the token, and press **Sign in**. Do this once on each device or browser you tick from.
+---
 
-Share the link **without** `#owner`. Viewers get a read-only page; there's no sign-in button for them.
+## Quick Setup: Host Your Own Copy & Track Progress (5 Minutes)
 
-## How it works
+### Step 1: Fork this repository
+1. Sign in to your GitHub account.
+2. Click **Fork** (top-right of this repo) → keep the name **`gate-da-3month-planner`** (or pick any name) → **Create fork**.
+   > Make sure the repo visibility is **Public** if you want to use free GitHub Pages and share your progress URL with others.
 
-- **Viewers** load `progress.json` from your public repo through GitHub's API, so they always see the latest ticks. GitHub allows 60 anonymous requests per hour per network. If a viewer goes over that, the page reads the copy GitHub Pages serves instead, which can be a minute or two behind.
-- **You:** after you tick, the page waits 2.5 s. Then it fetches the latest `progress.json`, applies your changes and commits. Because it always starts from the latest file, your phone and laptop won't overwrite each other's ticks. Ticks that haven't been saved yet survive a reload or a closed tab.
-- **History:** every save is a commit, so the repo's commit list doubles as a study log (for example, "Progress: ticked 3 (D5)").
-- **The token** is kept only in that browser's local storage and is sent only to `api.github.com`. It can edit this repo's files and nothing else. The planner rejects a token that belongs to a different GitHub account than the one in the URL. **Sign out** removes it from the device, and you can revoke it anytime on the token settings page.
-- **When the token expires,** the page switches to view-only and shows "Token expired · sign in again". Make a new token (step 5) and sign in again.
+---
 
-One caution: all your `*.github.io` project sites share one browser origin, so they can read each other's local storage. Don't host pages you didn't write in your other Pages repos.
+### Step 2: Turn on GitHub Pages
+1. Open your forked repo on GitHub.
+2. Go to **Settings → Pages** (in the left sidebar).
+3. Under **Build and deployment**:
+   - **Source:** `Deploy from a branch`
+   - **Branch:** `main` and folder `/ (root)`
+4. Click **Save**.
+5. Wait ~1–2 minutes and refresh — your live planner URL will appear at:
+   ```text
+   https://<YOUR-GITHUB-USERNAME>.github.io/gate-da-3month-planner/
+   ```
 
-## Custom domain or a different layout
+---
 
-If the page isn't served from `YOUR-USERNAME.github.io/REPO/`, fill in `CONFIG` near the top of the script in `index.html` (`owner`, `repo`, and optionally `branch` and `path`).
+### Step 3: Create a Fine-Grained GitHub Token (for ticking boxes)
+To let your browser save ticks to `progress.json`, create a **single-repo token** that can ONLY touch this planner repo:
 
-## Editing the plan
+1. Click your **GitHub Profile Picture** (top-right) → **Settings**.
+2. Scroll down the left sidebar → **Developer settings** → **Personal access tokens** → **Fine-grained tokens**.
+3. Click **Generate new token** and fill in:
+   - **Token name:** `gate-da-planner`
+   - **Expiration:** **Custom** → pick a date after your exam *(fine-grained tokens last up to 1 year)*
+   - **Repository access:** **Only select repositories** → select **`gate-da-3month-planner`**
+   - **Permissions → Repository permissions → Contents:** set to **Read and write** *(GitHub automatically includes `Metadata: Read-only`)*
+4. Click **Generate token** and **copy the token** immediately (starts with `github_pat_...` — GitHub only shows it once).
 
-Edit the `DAYS` list in `index.html` on GitHub (pencil icon → commit). Ticks are saved by position (`m_<day>_<i>`, `e_<day>_<i>`, `apt_<day>`). Add new tasks at the end of a session's list. If you insert a task in the middle, the ticks after it shift to the wrong task.
+---
+
+### Step 4: Sign in on Your Live Planner
+1. Open your planner in **owner mode** by adding `#owner` to your Pages URL:
+   ```text
+   https://<YOUR-GITHUB-USERNAME>.github.io/gate-da-3month-planner/#owner
+   ```
+2. Paste your `github_pat_...` token into the sign-in box and click **Sign in**.
+3. Do this once on each device/browser you study from (laptop, phone, tablet). All devices sync to the same `progress.json` automatically!
+
+---
+
+## Share Your URL to Show Off Your Progress! 🚀
+
+Once you're set up, you can **share your public planner link** (WITHOUT `#owner`):
+```text
+https://<YOUR-GITHUB-USERNAME>.github.io/gate-da-3month-planner/
+```
+
+- **Read-only showcase:** Anyone with this link (friends, study partners, mentors, or social media) can see your live **overall %**, **completed lectures**, **activity heatmap**, and **daily progress** in real time.
+- **Safe to share:** Viewers see a clean read-only view with **no sign-in button** and **cannot** change your ticks.
+- **Automatic study log:** Every time you tick tasks, the planner commits `progress.json` (`Progress: ticked 3 (D5)`), so your GitHub commit graph also doubles as a verified daily study streak!
+
+---
+
+## How Sync & Security Work
+
+- **Auto-save:** ~2.5 seconds after you tick/untick a task, the planner fetches the latest `progress.json`, merges your changes, and commits them via the GitHub Contents API (so phone and laptop won't overwrite each other). Unsaved ticks also survive a reload or closed tab.
+- **Viewers:** Load the latest `progress.json` via GitHub's API (falling back to the cached GitHub Pages copy if anonymous API rate limits are hit).
+- **Token privacy:** Your token is stored **only** in that browser's `localStorage` and is sent **only** to `api.github.com`. The planner rejects any token that doesn't belong to the repo owner. Click **Sign out** anytime to clear it from a device, or revoke it in GitHub settings.
+- **Token expired:** If your token expires or is revoked, the planner switches to view-only and prompts `"Token expired · sign in again"`. Generate a new token (Step 3) and sign in again.
+
+> **Note:** All `*.github.io` project sites on the same GitHub account share one browser origin (`localStorage`), so only host trusted pages on your GitHub Pages sites.
+
+---
+
+## Customizing the Schedule
+
+- **Different repo name or custom domain:** If your site is not served from `<username>.github.io/<repo>/`, update `CONFIG` near the top of the `<script>` in `index.html` (`owner`, `repo`, `branch`, `path`).
+- **Editing tasks (`DAYS`):** Edit the `DAYS` array in `index.html` and commit. Ticks are keyed by position (`m_<day>_<i>`, `e_<day>_<i>`, `apt_<day>`), so append new tasks to the end of a session rather than inserting in the middle after you've already ticked items on that day.
